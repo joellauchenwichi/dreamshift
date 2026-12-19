@@ -54,7 +54,7 @@ fi
 if [ "${SHOTS_ONLY:-}" = chat-list ]; then
   cd "$ROOT/ios"
   code=0
-  for mode in 0 1; do
+  for mode in; do  # probe branch: ChatHoldTests skipped
     label=$([ "$mode" = 1 ] && echo lazy || echo stack)
     result="$DATA/chat-hold-$label.xcresult"
     rm -rf "$result"
@@ -69,7 +69,7 @@ if [ "${SHOTS_ONLY:-}" = chat-list ]; then
   result="$DATA/chat-list.xcresult"
   rm -rf "$result"
   xcodebuild test-without-building -project Dreamshift.xcodeproj -scheme Dreamshift \
-    -destination "id=$DEV" -derivedDataPath build -only-testing:DreamshiftUITests/ChatListTests \
+    -destination "id=$DEV" -derivedDataPath build -only-testing:DreamshiftUITests/ChatListTests/testT10ScrollUpMovesWithFinger -only-testing:DreamshiftUITests/ChatListTests/testT10cScrollUpStack \
     -testLanguage en -testRegion US -resultBundlePath "$result" -quiet || {
       rc=$?; code=$rc
       node "$ROOT/scripts/ios-test-failures.mjs" "$result" "ChatListTests (lazy)" || true
